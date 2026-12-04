@@ -2,11 +2,10 @@ import { config } from "./src/config.js";
 
 const appType = config("APP");
 
-switch (appType) {
-  case "API":
-    await import("./src/api/index.js");
-    break;
-  case "BOT":
-  default:
-    await import("./src/bot/index.js");
-}
+const API_TYPE_TO_MODULE = {
+  API: "./src/api/index.js",
+  BOT: "./src/bot/index.js",
+  BACKGROUND: "./src/background/index.js",
+};
+
+await import(API_TYPE_TO_MODULE[appType]);

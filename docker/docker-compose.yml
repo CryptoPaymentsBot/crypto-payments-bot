@@ -15,8 +15,16 @@ x-app: &app
     - ..:/app
 
 services:
+  background:
+    <<: *app
+    environment:
+      <<: *appEnv
+      APP: BACKGROUND
+
   bot:
     <<: *app
+    depends_on:
+      - background
     environment:
       <<: *appEnv
       APP: BOT

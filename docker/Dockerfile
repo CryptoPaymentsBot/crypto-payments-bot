@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:experimental
 # Base Image
-FROM node:18.7.0-alpine3.15 as base
+FROM node:18.14.1-alpine3.16 as base
 ENV VERSION=$VERSION
 WORKDIR /app
 COPY package*.json .
@@ -10,7 +10,7 @@ RUN npx prisma generate
 
 # Test Image
 FROM base as test
-ENTRYPOINT ["node", "tests/index.js"]
+ENTRYPOINT node --test tests/index.js
 
 # Production Image
 FROM base as prod
